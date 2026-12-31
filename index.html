@@ -729,6 +729,16 @@ script defer src="./zanvo-final-engine.js"></script
 <script src="./zv-coach.js" defer></script>
 <script src="zv-a1-v2-curriculum.js"></script>
 <script src="zv-a1-v2-engine.js"></script>
+<script src="zv-a1-v2-curriculum.js"></script>
+<script src="zv-a1-v2-engine.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var box = document.getElementById('a1-root') || document.querySelector('[data-a1-root]');
+    if (box && window.ZV && window.ZV.A1 && window.ZV.A1.engine) {
+      window.ZV.A1.engine.mount(box);
+    }
+  });
+</script>
 
 </body>
 </html>
