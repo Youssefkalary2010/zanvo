@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <link rel="icon" type="image/png" href="./assets/zanvo-logo.png">
+<link rel="apple-touch-icon" href="./assets/zanvo-logo.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- زانیاریی سەرەکی و SEO -->
+  <img src="./assets/zanvo-logo.png" alt="Zanvo" style="width:28px;height:28px;border-radius:6px;vertical-align:middle;margin-left:6px;">
+  <title>Zanvo | فێربوونی زمانی ئینگلیزی A1 تا C2</title>
+  <meta name="description" content="ئەپی Zanvo Pro بۆ فێربوونی زمانی ئینگلیزی بە شێوەی ئەکادیمی لە ئاستی A1 تا C2 بە ڕوونکردنەوەی کوردی سۆرانی، سیستەمی SRS، و تاقیکردنەوەی خێرا.">
+  <meta name="keywords" content="Zanvo Pro, فێربوونی ئینگلیزی, کوردی سۆرانی, A1, A2, B1, B2, C1, C2, SRS, English Kurdish">
+  <meta name="author" content="Zanvo Pro Team">
+  <meta name="robots" content="index, follow">
+
+  <!-- ئامادەکاریی ڕەنگ و شاشەی مۆبایل بۆ PWA / APK / Play Store -->
+  <meta name="theme-color" content="#070b14">
+  <meta name="msapplication-TileColor" content="#070b14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zanvo Pro">
+  <meta name="application-name" content="Zanvo Pro">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- مانیفێست و ئایکۆنەکان (بە ڕێڕەوی ./ بۆ پاراستن لە APK) -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png">
+
+  <!-- فۆنتەکانی کوردی و ئینگلیزی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ستایلی سەرەکی (لە Part 2 دروست دەکرێت) -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- ستایلی دەستپێکی مۆدێرن و ئەنیمەیشنی چونەناوەوە + جووڵەی دوگمەکان -->
+  <style>
+    :root {
+      --zv-bg-0: #070b14;
+      --zv-bg-1: #0f172a;
+      --zv-accent-1: #38bdf8;
+      --zv-accent-2: #818cf8;
+      --zv-accent-3: #22d3ee;
+      --zv-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --zv-ease-tap: cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--zv-bg-0);
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Noto Naskh Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* شاشەی چونەناوەوەی مۆدێرن (Aurora + Glass + 3D Entrance) */
+    #zanvo-splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(129, 140, 248, 0.22), transparent 50%),
+        linear-gradient(160deg, #060911 0%, #0d1526 55%, #111c33 100%);
+      transition: opacity 0.55s var(--zv-ease-spring), transform 0.65s var(--zv-ease-spring), visibility 0.55s ease;
+      will-change: opacity, transform;
+    }
+
+    #zanvo-splash-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.06) translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-orb {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: zvOrbFloat 6s ease-in-out infinite alternate;
+    }
+    .splash-orb--a {
+      top: 12%;
+      inset-inline-start: -40px;
+      background: #0ea5e9;
+    }
+    .splash-orb--b {
+      bottom: 14%;
+      inset-inline-end: -40px;
+      background: #6366f1;
+      animation-delay: -2.5s;
+    }
+
+    .splash-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 28px;
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: zvCardEnter 0.85s var(--zv-ease-spring) both;
+    }
+
+    .splash-logo-ring {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--zv-accent-1), var(--zv-accent-2), var(--zv-accent-3));
+      box-shadow: 0 14px 38px rgba(56, 189, 248, 0.35);
+      margin-bottom: 18px;
+      animation: zvLogoPop 0.9s var(--zv-ease-spring) 0.08s both;
+    }
+
+    .splash-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      background: #09101d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #f8fafc;
+    }
+
+    .splash-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: zvTextRise 0.7s var(--zv-ease-spring) 0.18s both;
+    }
+
+    .splash-sub {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin: 0 0 22px 0;
+      animation: zvTextRise 0.7s var(--zv-ease-spring) 0.26s both;
+    }
+
+    .splash-loader {
+      width: 180px;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      animation: zvTextRise 0.7s var(--zv-ease-spring) 0.32s both;
+    }
+
+    .splash-loader-bar {
+      width: 50%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--zv-accent-1), var(--zv-accent-2));
+      animation: zvLoaderSlide 1.25s ease-in-out infinite alternate;
+    }
+
+    /* ئەنیمەیشنی چونەناوەوەی ناوەڕۆکی سەرەکی (Staggered Entrance) */
+    .zv-enter-ready .app-header {
+      animation: zvHeaderDrop 0.7s var(--zv-ease-spring) both;
+    }
+    .zv-enter-ready .top-quiz-shell {
+      animation: zvFadeSlideUp 0.65s var(--zv-ease-spring) 0.08s both;
+    }
+    .zv-enter-ready .level-card {
+      animation: zvCardStagger 0.6s var(--zv-ease-spring) both;
+    }
+    .zv-enter-ready .level-card:nth-child(2) { animation-delay: 0.06s; }
+    .zv-enter-ready .level-card:nth-child(3) { animation-delay: 0.12s; }
+    .zv-enter-ready .level-card:nth-child(4) { animation-delay: 0.18s; }
+    .zv-enter-ready .level-card:nth-child(5) { animation-delay: 0.24s; }
+    .zv-enter-ready .level-card:nth-child(6) { animation-delay: 0.30s; }
+
+    /* جووڵەی مۆدێرن و نەرمی هەموو دوگمەکان (Hover + Spring Press + Ripple) */
+    button,
+    .file-label,
+    .level-card,
+    .nav-btn {
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      transition:
+        transform 0.26s var(--zv-ease-tap),
+        box-shadow 0.26s var(--zv-ease-tap),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
+    }
+
+    button:hover,
+    .file-label:hover,
+    .level-card:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active,
+    .file-label:active,
+    .level-card:active,
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* شەپۆلی کلیک (Ripple) بە JavaScript */
+    .zv-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.34);
+      transform: scale(0);
+      pointer-events: none;
+      animation: zvRippleAnim 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    /* دۆخی بێ ئینتەرنێت (بە شێوەی Floating Pill) */
+    .offline-banner {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      inset-inline: 16px;
+      z-index: 9000;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.95);
+      color: #090d16;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      animation: zvHeaderDrop 0.4s var(--zv-ease-spring);
+    }
+
+    /* Keyframes */
+    @keyframes zvOrbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.12); }
+    }
+    @keyframes zvCardEnter {
+      0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes zvLogoPop {
+      0% { opacity: 0; transform: scale(0.55) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes zvTextRise {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zvLoaderSlide {
+      0% { transform: translateX(130%); }
+      100% { transform: translateX(-30%); }
+    }
+    @keyframes zvHeaderDrop {
+      0% { opacity: 0; transform: translateY(-18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zvFadeSlideUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes zvCardStagger {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes zvRippleAnim {
+      0% { transform: scale(0); opacity: 0.65; }
+      100% { transform: scale(3.6); opacity: 0; }
+    }
+
+    /* ڕێزگرتن لە سێتینگی کەمکردنەوەی جووڵەی مۆبایل */
+    @media (prefers-reduced-motion: reduce) {
+      #zanvo-splash-screen,
+      .splash-orb,
+      .splash-card,
+      .splash-logo-ring,
+      .splash-title,
+      .splash-sub,
+      .splash-loader,
+      .splash-loader-bar,
+      .zv-enter-ready .app-header,
+      .zv-enter-ready .top-quiz-shell,
+      .zv-enter-ready .level-card,
+      .zv-ripple {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="zanvo-body" data-app="zanvo-pro" data-version="7.0">
+
+  <!-- شاشەی چونەناوەوەی مۆدێرن (Splash / Entrance) -->
+  <div id="zanvo-splash-screen" role="status" aria-live="polite" aria-label="بارکردنی Zanvo Pro">
+    <div class="splash-orb splash-orb--a" aria-hidden="true"></div>
+    <div class="splash-orb splash-orb--b" aria-hidden="true"></div>
+
+    <div class="splash-card">
+      <div class="splash-logo-ring" dir="ltr">
+        <div class="splash-logo-inner">ZP</div>
+      </div>
+      <h1 class="splash-title" dir="ltr">Zanvo Pro</h1>
+      <p class="splash-sub">ئامادەکردنی وانەکان، SRS و تاقیکردنەوە...</p>
+      <div class="splash-loader" aria-hidden="true">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ئاگادارکردنەوەی دۆخی بێ ئینتەرنێت -->
+  <div id="zanvo-offline-banner" class="offline-banner" hidden role="status">
+    <span>دۆخی بێ ئینتەرنێت (Offline) — داتاکانت لەسەر مۆبایلەکەت پارێزراون.</span>
+  </div>
+
+  <!-- تاقیکردنەوەی خێرای سەرەوەی body (پاراستنی #zanvo-a2-top-quiz) -->
+  <section id="zanvo-a2-top-quiz" class="top-quiz-shell" aria-label="تاقیکردنەوەی خێرا">
+    <div class="top-quiz-inner">
+      <div class="top-quiz-head">
+        <div class="top-quiz-title-wrap">
+          <span class="badge-live">تاقیکردنەوەی خێرا</span>
+          <h2 id="top-quiz-heading" class="top-quiz-title">هەڵسەنگاندنی خێرای A1 / A2</h2>
+        </div>
+        <button type="button" id="top-quiz-toggle-btn" class="btn-icon zv-anim-btn" aria-expanded="false" aria-controls="top-quiz-body">
+          کردنەوە ▾
+        </button>
+      </div>
+      <div id="top-quiz-body" class="top-quiz-body" hidden>
+        <p id="top-quiz-question" class="top-quiz-question" dir="auto">ئامادەی بۆ تاقیکردنەوەیەکی خێرا؟</p>
+        <div id="top-quiz-options" class="top-quiz-options"></div>
+        <div id="top-quiz-feedback" class="top-quiz-feedback" aria-live="polite"></div>
+        <div class="top-quiz-actions">
+          <button type="button" id="top-quiz-next-btn" class="btn-primary-sm zv-anim-btn">پرسیاری دواتر</button>
+          <span id="top-quiz-score" class="top-quiz-score" dir="ltr">0 / 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- سەرپەڕی سەرەکی و HUD -->
+  <header class="app-header" role="banner">
+    <div class="header-top-row">
+      <div class="brand-group">
+        <div class="brand-mark" dir="ltr">ZP</div>
+        <div class="brand-text">
+          <h1 class="brand-name" dir="ltr">Zanvo Pro</h1>
+          <span class="brand-tagline">ڕێگای ئەکادیمیی A1 – C2</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-install-pwa" class="btn-ghost-sm zv-anim-btn" hidden title="دامەزراندنی ئەپ">
+          ⬇ دامەزراندن
+        </button>
+        <button type="button" id="btn-open-settings" class="btn-icon-circle zv-anim-btn" aria-label="ڕێکخستنەکان">
+          ⚙
+        </button>
+      </div>
+    </div>
+
+    <!-- ستوونی XP و Streak و ئاست -->
+    <div id="zanvo-hud" class="hud-bar" aria-label="ئاست و خاڵەکان">
+      <div class="hud-item hud-xp">
+        <span class="hud-label">XP</span>
+        <strong id="hud-xp-value" class="hud-value" dir="ltr">0</strong>
+      </div>
+      <div class="hud-item hud-streak">
+        <span class="hud-label">🔥 بەردەوامی</span>
+        <strong id="hud-streak-value" class="hud-value" dir="ltr">0</strong>
+      </div>
+      <div class="hud-item hud-level">
+        <span class="hud-label">ئاست</span>
+        <strong id="hud-level-value" class="hud-value" dir="ltr">Lv. 1</strong>
+      </div>
+      <div class="hud-item hud-due">
+        <span class="hud-label">پێداچوونەوە</span>
+        <strong id="hud-due-value" class="hud-value" dir="ltr">0</strong>
+      </div>
+    </div>
+
+    <!-- هێڵی پێشکەوتنی ڕۆژانە -->
+    <div class="daily-progress-wrap">
+      <div class="daily-progress-meta">
+        <span>ئامانجی ڕۆژانە</span>
+        <span id="daily-progress-text" dir="ltr">0 / 50 XP</span>
+      </div>
+      <div class="daily-progress-track">
+        <div id="daily-progress-fill" class="daily-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ناوەڕۆکی سەرەکی -->
+  <main id="zanvo-main" class="app-main" role="main">
+
+    <!-- پەڕەی ١: نەخشەی ڕێگا -->
+    <section id="view-roadmap" class="app-view active" aria-label="نەخشەی ڕێگا">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">ئاستەکان و مەنهەج</h2>
+          <p class="section-subtitle">ئاستێک هەڵبژێرە بۆ دەستپێکردنی وانەکان</p>
+        </div>
+        <button type="button" id="btn-quick-review" class="btn-accent-sm zv-anim-btn">
+          پێداچوونەوەی SRS
+        </button>
+      </div>
+
+      <div id="level-selector-grid" class="level-grid" role="tablist" aria-label="هەڵبژاردنی ئاست">
+        <button type="button" class="level-card active" data-level="A1" role="tab" aria-selected="true">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">A1</span>
+            <span class="level-status status-ready">ئامادەیە</span>
+          </div>
+          <h3 class="level-name">سەرەتایی</h3>
+          <p class="level-desc">Batches 1–5 • وانەکانی ١–٢٥</p>
+          <div class="level-bar"><span id="prog-bar-A1" style="width: 0%;"></span></div>
+        </button>
+
+        <button type="button" class="level-card" data-level="A2" role="tab" aria-selected="false">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">A2</span>
+            <span class="level-status status-ready">ئامادەیە</span>
+          </div>
+          <h3 class="level-name">بناغەیی</h3>
+          <p class="level-desc">Batches 1–14 • وانەکانی ٢٦–٩٥</p>
+          <div class="level-bar"><span id="prog-bar-A2" style="width: 0%;"></span></div>
+        </button>
+
+        <button type="button" class="level-card" data-level="B1" role="tab" aria-selected="false">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">B1</span>
+            <span class="level-status status-soon">لە پەرەپێداندایە</span>
+          </div>
+          <h3 class="level-name">ناوەند</h3>
+          <p class="level-desc">ئامانجی ٢٩+ باتچ</p>
+          <div class="level-bar"><span id="prog-bar-B1" style="width: 0%;"></span></div>
+        </button>
+
+        <button type="button" class="level-card" data-level="B2" role="tab" aria-selected="false">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">B2</span>
+            <span class="level-status status-soon">بەم زووانە</span>
+          </div>
+          <h3 class="level-name">سەروو ناوەند</h3>
+          <p class="level-desc">ئامانجی گفتوگۆ و کار</p>
+          <div class="level-bar"><span id="prog-bar-B2" style="width: 0%;"></span></div>
+        </button>
+
+        <button type="button" class="level-card" data-level="C1" role="tab" aria-selected="false">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">C1</span>
+            <span class="level-status status-soon">بەم زووانە</span>
+          </div>
+          <h3 class="level-name">پێشکەوتوو</h3>
+          <p class="level-desc">ئەکادیمی و وردەکاری</p>
+          <div class="level-bar"><span id="prog-bar-C1" style="width: 0%;"></span></div>
+        </button>
+
+        <button type="button" class="level-card" data-level="C2" role="tab" aria-selected="false">
+          <div class="level-card-top">
+            <span class="level-code" dir="ltr">C2</span>
+            <span class="level-status status-soon">بەم زووانە</span>
+          </div>
+          <h3 class="level-name">پسپۆڕ</h3>
+          <p class="level-desc">زمانی تەواو و بێ هەڵە</p>
+          <div class="level-bar"><span id="prog-bar-C2" style="width: 0%;"></span></div>
+        </button>
+      </div>
+
+      <!-- گەڕان و فلتەر -->
+      <div class="search-filter-bar">
+        <div class="search-box">
+          <input type="search" id="lesson-search-input" class="search-input" placeholder="گەڕان لە ناونیشان یان بابەتی وانەکان..." autocomplete="off">
+        </div>
+        <select id="lesson-filter-select" class="filter-select" aria-label="فلتەری وانەکان">
+          <option value="all">هەموو وانەکان</option>
+          <option value="uncompleted">تەواونەکراوەکان</option>
+          <option value="completed">تەواوکراوەکان</option>
+        </select>
+      </div>
+
+      <!-- ڕەندەرەری وانەکان (پاراستنی #a1-lessons-list) -->
+      <div class="lessons-container-wrap">
+        <div class="lessons-header-row">
+          <h3 id="active-level-heading" class="lessons-heading">وانەکانی ئاستی A1</h3>
+          <span id="lessons-count-badge" class="count-badge">0 وانە</span>
+        </div>
+
+        <div id="a1-lessons-list" class="lessons-list" aria-live="polite">
+          <div class="empty-state-card">
+            <p>چاوەڕوان بە تا وانەکان بار دەبن...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- پەڕەی ٢: SRS -->
+    <section id="view-srs" class="app-view" aria-label="پێداچوونەوەی SRS" hidden>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">پێداچوونەوەی زیرەک (SRS)</h2>
+          <p class="section-subtitle">ئەو وشانەی کە کاتی پێداچوونەوەیان هاتووە</p>
+        </div>
+      </div>
+
+      <div id="srs-stage" class="srs-stage">
+        <div class="empty-state-card">
+          <h3>هێشتا هیچ کارتێک ئامادە نییە</h3>
+          <p>وانەیەک بخوێنە و تاقیکردنەوە بکە تا کارتەکان بە شێوەی خۆکار بێنە ناو پێداچوونەوە.</p>
+          <button type="button" id="btn-srs-go-lessons" class="btn-primary-sm zv-anim-btn">چوون بۆ وانەکان</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- پەڕەی ٣: ئامار -->
+    <section id="view-stats" class="app-view" aria-label="ئامار و پێشکەوتن" hidden>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">ئاماری فێربوون</h2>
+          <p class="section-subtitle">پێشکەوتنەکانت لەسەر ئەم ئامێرە پارێزراون</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">کۆی XP</span>
+          <strong id="stat-total-xp" class="stat-num" dir="ltr">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">وانە تەواوکراوەکان</span>
+          <strong id="stat-completed-lessons" class="stat-num" dir="ltr">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">زۆرترین Streak</span>
+          <strong id="stat-best-streak" class="stat-num" dir="ltr">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">کارتە پێداچوونەوەکراوەکان</span>
+          <strong id="stat-srs-reviewed" class="stat-num" dir="ltr">0</strong>
+        </div>
+      </div>
+
+      <div class="backup-card">
+        <h3>پاشەکەوت و گێڕانەوەی داتا (Backup)</h3>
+        <p>بۆ ئەوەی لە کاتی گۆڕینی مۆبایل یان دامەزراندنی APK داتاکانت نەفەوتێن، کۆپییەک لە پێشکەوتنەکانت هەڵبگرە.</p>
+        <div class="backup-actions">
+          <button type="button" id="btn-export-data" class="btn-secondary-sm zv-anim-btn">داگرتنی داتا (Export)</button>
+          <label class="btn-secondary-sm file-label zv-anim-btn">
+            گێڕانەوەی داتا (Import)
+            <input type="file" id="input-import-data" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مۆدالی ڕێکخستنەکان -->
+  <div id="settings-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title" class="modal-title">ڕێکخستنەکان</h2>
+        <button type="button" id="btn-close-settings" class="btn-icon-circle zv-anim-btn" aria-label="داخستن">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>دۆخی دەنگ (خوێندنەوەی ئینگلیزی)</strong>
+            <p class="setting-desc">بەکارهێنانی سیستەمی خوێندنەوەی ناوخۆیی مۆبایل</p>
+          </div>
+          <input type="checkbox" id="toggle-tts-enabled" checked>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>پیشاندانی IPA</strong>
+            <p class="setting-desc">دەربڕینی فۆنەتیکی لە تەنیشت وشە ئینگلیزییەکان</p>
+          </div>
+          <input type="checkbox" id="toggle-ipa-visible" checked>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>سڕینەوەی هەموو داتاکان</strong>
+            <p class="setting-desc">تەنها کاتێک بەکاری بهێنە کە بتەوێت لە سفرەوە دەست پێ بکەیتەوە</p>
+          </div>
+          <button type="button" id="btn-reset-progress" class="btn-danger-sm zv-anim-btn">سڕینەوە</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="version-label" dir="ltr">Zanvo Pro Modular v7.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="zanvo-toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- مینیووی خوارەوەی مۆبایل -->
+  <nav class="bottom-nav" aria-label="مینیووی سەرەکی">
+    <button type="button" class="nav-btn active" data-target="view-roadmap">
+      <span class="nav-icon">📚</span>
+      <span class="nav-text">وانەکان</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="view-srs">
+      <span class="nav-icon">🧠</span>
+      <span class="nav-text">SRS</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="view-stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-text">ئامار</span>
+    </button>
+  </nav>
+
+  <!-- کلیلە گشتییەکان -->
+  <script>
+    window.ZANVO_A1_BATCHES = window.ZANVO_A1_BATCHES || [];
+    window.ZANVO_A2_BATCHES = window.ZANVO_A2_BATCHES || [];
+    window.ZANVO_B1_BATCHES = window.ZANVO_B1_BATCHES || [];
+  </script>
+
+  <!-- مۆدیولەکان (بە ڕێڕەوی ./) -->
+  <script defer src="./core-storage-srs.js"></script>
+  <script defer src="./a1-batches.js"></script>
+  <script defer src="./a2-batches-1.js"></script>
+  <script defer src="./a2-batches-2.js"></script>
+  <script defer src="./renderer-v65.js"></script>
+
+  <!-- ئەنیمەیشنی Ripple بۆ دوگمەکان + چونەناوەوەی نەرم + Service Worker -->
+  <script>
+    (function () {
+      // شەپۆلی کلیک (Ripple) بۆ هەموو دوگمە و کارتەکان
+      document.addEventListener('pointerdown', function (event) {
+        var target = event.target.closest('button, .file-label, .level-card, .nav-btn');
+        if (!target || target.disabled) return;
+
+        var rect = target.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        var ripple = document.createElement('span');
+        ripple.className = 'zv-ripple';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+
+        target.appendChild(ripple);
+        setTimeout(function () {
+          if (ripple && ripple.parentNode) {
+            ripple.parentNode.removeChild(ripple);
+          }
+        }, 620);
+      }, { passive: true });
+
+      window.addEventListener('load', function () {
+        var splash = document.getElementById('zanvo-splash-screen');
+        document.body.classList.add('zv-enter-ready');
+
+        if (splash) {
+          setTimeout(function () {
+            splash.classList.add('is-leaving');
+          }, 650);
+        }
+
+        // دۆخی ئینتەرنێت
+        var offlineBanner = document.getElementById('zanvo-offline-banner');
+        function updateOnlineStatus() {
+          if (offlineBanner) {
+            offlineBanner.hidden = navigator.onLine;
+          }
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        // تۆمارکردنی Service Worker
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(function (err) {
+            console.info('Service Worker registration skipped:', err.message);
+          });
+        }
+      });
+    })();
+  </script>
+    <script defer src="./unlock-themes.js"></script>
+<script defer src="./a0-interactive-lab.js"></script>
+<script defer src="./studio-ui-v7.js"></script>
+<script defer src="./a0-deep-studio.js"></script>
+<script defer src="./a0-single-screen-lock.js"></script>
+<script defer src="./studio-master-v7.js"></script>
+<script defer src="./a0-bridge-v7.js"></script>
+<script defer src="./onboarding-placement-v7.js"></script>
+<script defer src="./fullscreen-polish-v7.js"></script>
+<script defer src="./a1-mega-curriculum.js"></script>
+<script defer src="./a1-studio-engine.js"></script>
+<script defer src="./zanvo-ultra-core.js"></script>
+<script src="zanvo-srs-voice-arena.js"></script>
+<script src="zanvo-stats-cleanup-shield.js"></script>
+  <script defer src="./zanvo-finale-studio.js"></script>
+<script defer src="./zanvo-deepseek-purge-duolingo.js"></script>
+<script defer src="./zanvo-splash.js"></script>
+<script defer src="./zanvo-final-engine.js"></script>
+script defer src="./zanvo-final-engine.js"></script
+<script defer src="./zanvo-v13-addon.js"></script>
+
+</body>
+</html>
